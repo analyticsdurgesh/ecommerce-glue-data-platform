@@ -1,0 +1,11 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000191,IFB Front Load Washing Machine T645 (8 kg),Large Appliances,Washing Machines,IFB,43323.90,58999.00,92,ACTIVE,2026-09-10 22:59:59,2026-09-10 22:59:59,2026-09-10 23:22:14,1
+PRD000192,Whirlpool Top Load Washing Machine A683 (3 Star),Large Appliances,Washing Machines,Whirlpool,22312.96,37399.00,35,ACTIVE,2026-09-13 01:21:57,2026-09-13 01:21:57,2026-09-13 01:51:29,1
+PRD000193,Wonderchef Tawa Z918 (Set of 3),Home & Kitchen,Cookware,Wonderchef,450.49,679.00,100,ACTIVE,2026-09-15 11:44:02,2026-09-15 11:44:02,2026-09-15 12:49:34,1
+PRD000194,Xiaomi QLED TV P790 (Black),Electronics,Televisions,Xiaomi,109217.07,178799.00,203,ACTIVE,2026-09-15 15:23:07,2026-09-15 15:23:07,2026-09-15 16:12:40,1
+PRD000166,Samsung Fitness Band S137 (8GB RAM),Electronics,Smartwatches,Samsung,2378.66,4899.00,476,ACTIVE,2025-11-15 13:51:11,2026-09-17 21:55:57,2026-09-17 22:07:47,2
+PRD000117,Whirlpool Double Door Refrigerator R299 (8 kg),Large Appliances,Refrigerators,Whirlpool,45420.17,51699.00,44,DISCONTINUED,2023-07-09 02:54:04,2026-09-20 04:56:37,2026-09-20 05:50:44,5
+PRD000142,Blue Star 1.5 Ton Split AC C121 (8 kg),Large Appliances,Air Conditioners,Blue Star,42977.79,53199.00,0,OUT_OF_STOCK,2024-09-15 18:08:46,2026-09-23 20:15:31,2026-09-23 20:53:02,2
+PRD000195,Puma Running Shoes V255 (Navy),Fashion,Footwear,Puma,525.48,939.00,683,ACTIVE,2026-09-24 00:08:14,2026-09-24 00:08:14,2026-09-24 00:43:33,1
+PRD000196,Xiaomi 5G Smartphone X214 (256GB),Electronics,Smartphones,Xiaomi,7971.34,10999.00,373,ACTIVE,2026-09-28 04:20:02,2026-09-28 04:20:02,2026-09-28 05:58:34,1
+PRD000188,Skybags Handbag C183 (Olive),Fashion,Bags,Skybags,3992.49,3899.00,542,ACTIVE,2026-07-27 05:18:11,2026-09-30 11:29:11,2026-09-30 12:51:30,2

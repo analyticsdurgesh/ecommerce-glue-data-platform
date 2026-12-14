@@ -1,0 +1,248 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: One-time admin setup for the e-commerce Glue project. IAM roles, failure alerts and a disabled daily schedule.
+
+Parameters:
+  BucketName: {Type: String}
+  DatabaseName: {Type: String, Default: ecommerce_db}
+  WorkflowName: {Type: String, Default: ecommerce-etl-workflow}
+  WorkgroupName: {Type: String, Default: ecommerce-analytics}
+  GlueRoleName: {Type: String, Default: AWSGlueServiceRole-EcommerceETL}
+  DeveloperPrincipalArn:
+    Type: String
+    Description: ARN of the IAM user allowed to assume the developer role.
+  AlertEmail: {Type: String, Default: "", Description: Optional. Receives job failure alerts.}
+  ScheduleState: {Type: String, Default: DISABLED, AllowedValues: [ENABLED, DISABLED]}
+  RestrictGlueTrust:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: Set to false only if Glue reports that it cannot assume the role.
+
+Conditions:
+  HasEmail: !Not [!Equals [!Ref AlertEmail, ""]]
+  RestrictTrust: !Equals [!Ref RestrictGlueTrust, "true"]
+
+Resources:
+  GlueRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Ref GlueRoleName
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: glue.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition: !If
+              - RestrictTrust
+              - StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}
+              - !Ref AWS::NoValue
+      Policies:
+        - PolicyName: ecommerce-etl-execution
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ListBucket
+                Effect: Allow
+                Action: [s3:ListBucket, s3:GetBucketLocation]
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}
+              - Sid: ReadRawAndCode
+                Effect: Allow
+                Action: s3:GetObject
+                Resource:
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/raw/*
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/artifacts/*
+              - Sid: WriteProcessedZones   # raw/ is deliberately absent: the job cannot alter source files
+                Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject, s3:AbortMultipartUpload]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/silver/*
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/gold/*
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/quarantine/*
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/audit/*
+                  - !Sub arn:${AWS::Partition}:s3:::${BucketName}/tmp/*
+              - Sid: Catalog
+                Effect: Allow
+                Action: [glue:GetDatabase, glue:GetTable, glue:GetTables, glue:CreateTable, glue:UpdateTable]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:catalog
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:database/${DatabaseName}
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:table/${DatabaseName}/*
+              - Sid: Logs
+                Effect: Allow
+                Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws-glue/*
+              - Sid: Metrics
+                Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: "*"   # this action has no resource-level permissions
+                Condition: {StringEquals: {"cloudwatch:namespace": Glue}}
+
+  DeveloperRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: EcommerceETLDeveloper
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {AWS: !Ref DeveloperPrincipalArn}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ecommerce-etl-developer
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ManageProjectBucket
+                Effect: Allow
+                Action:
+                  - s3:CreateBucket
+                  - s3:ListBucket
+                  - s3:ListBucketMultipartUploads
+                  - s3:GetBucketLocation
+                  - s3:GetBucketVersioning
+                  - s3:PutBucketVersioning
+                  - s3:PutBucketPublicAccessBlock
+                  - s3:PutEncryptionConfiguration
+                  - s3:PutLifecycleConfiguration
+                  - s3:PutBucketTagging
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}
+              - Sid: ReadWriteObjectsNoDelete
+                Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:AbortMultipartUpload, s3:ListMultipartUploadParts]
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}/*
+              - Sid: GlueJobsAndWorkflow
+                Effect: Allow
+                Action:
+                  - glue:CreateJob
+                  - glue:UpdateJob
+                  - glue:GetJob
+                  - glue:StartJobRun
+                  - glue:GetJobRun
+                  - glue:GetJobRuns
+                  - glue:BatchStopJobRun
+                  - glue:CreateWorkflow
+                  - glue:UpdateWorkflow
+                  - glue:GetWorkflow
+                  - glue:StartWorkflowRun
+                  - glue:GetWorkflowRun
+                  - glue:GetWorkflowRuns
+                  - glue:CreateTrigger
+                  - glue:UpdateTrigger
+                  - glue:GetTrigger
+                  - glue:StartTrigger
+                  - glue:TagResource
+                Resource:
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:job/ecommerce-*
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:workflow/${WorkflowName}
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:trigger/ecommerce-*
+              - Sid: Catalog
+                Effect: Allow
+                Action:
+                  - glue:CreateDatabase
+                  - glue:GetDatabase
+                  - glue:GetDatabases
+                  - glue:GetTable
+                  - glue:GetTables
+                  - glue:GetPartitions
+                  - glue:CreateTable
+                  - glue:UpdateTable
+                Resource:
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:catalog
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:database/${DatabaseName}
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:database/default
+                  - !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:table/${DatabaseName}/*
+              - Sid: PassOnlyTheGlueRole
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt GlueRole.Arn
+                Condition: {StringEquals: {"iam:PassedToService": glue.amazonaws.com}}
+              - Sid: CheckGlueRole
+                Effect: Allow
+                Action: iam:GetRole
+                Resource: !GetAtt GlueRole.Arn
+              - Sid: Athena
+                Effect: Allow
+                Action:
+                  - athena:CreateWorkGroup
+                  - athena:GetWorkGroup
+                  - athena:UpdateWorkGroup
+                  - athena:StartQueryExecution
+                  - athena:GetQueryExecution
+                  - athena:GetQueryResults
+                  - athena:StopQueryExecution
+                Resource: !Sub arn:${AWS::Partition}:athena:${AWS::Region}:${AWS::AccountId}:workgroup/${WorkgroupName}
+              - Sid: ReadLogs
+                Effect: Allow
+                Action: [logs:DescribeLogStreams, logs:GetLogEvents, logs:FilterLogEvents]
+                Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws-glue/*
+
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties: {TopicName: ecommerce-etl-alerts}
+  AlertSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasEmail
+    Properties: {TopicArn: !Ref AlertTopic, Protocol: email, Endpoint: !Ref AlertEmail}
+  AlertTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref AlertTopic]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: events.amazonaws.com}
+            Action: sns:Publish
+            Resource: !Ref AlertTopic
+            Condition: {ArnEquals: {"aws:SourceArn": !GetAtt JobFailureRule.Arn}}
+  JobFailureRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Alert when either ETL job fails, times out or is stopped
+      EventPattern:
+        source: [aws.glue]
+        detail-type: [Glue Job State Change]
+        detail:
+          jobName: [ecommerce-bronze-to-silver, ecommerce-silver-to-gold]
+          state: [FAILED, TIMEOUT, STOPPED]
+      Targets:
+        - Id: sns
+          Arn: !Ref AlertTopic
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition: {StringEquals: {"aws:SourceAccount": !Ref AWS::AccountId}}
+      Policies:
+        - PolicyName: start-workflow
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: glue:StartWorkflowRun
+                Resource: !Sub arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:workflow/${WorkflowName}
+  DailySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: ecommerce-etl-daily
+      Description: Starts the workflow at 02:00 IST. Disabled until you enable it.
+      State: !Ref ScheduleState
+      ScheduleExpression: cron(0 2 * * ? *)
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow: {Mode: "OFF"}
+      Target:
+        Arn: !Sub arn:${AWS::Partition}:scheduler:::aws-sdk:glue:startWorkflowRun
+        RoleArn: !GetAtt SchedulerRole.Arn
+        Input: !Sub '{"Name": "${WorkflowName}"}'
+
+Outputs:
+  GlueRoleArn: {Value: !GetAtt GlueRole.Arn}
+  DeveloperRoleArn: {Value: !GetAtt DeveloperRole.Arn}
+  AlertTopicArn: {Value: !Ref AlertTopic}

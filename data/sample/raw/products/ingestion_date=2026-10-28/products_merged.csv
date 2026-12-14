@@ -1,0 +1,12 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000197,Amul Butter (1 kg),Grocery,Dairy & Breakfast,Amul,26.44,41.00,692,ACTIVE,2026-10-01 20:45:24,2026-10-01 20:45:24,2026-10-01 21:03:13,1
+PRD000198,Notes on Monsoon (Paperback),Books,Children,Penguin Random House,95.35,169.00,520,ACTIVE,2026-10-02 21:25:30,2026-10-02 21:25:30,2026-10-03 01:23:42,1
+PRD000195,Puma Running Shoes V255 (Navy),Fashion,Footwear,Puma,525.48,979.00,203,ACTIVE,2026-09-24 00:08:14,2026-10-03 07:32:39,2026-10-03 09:31:12,2
+PRD000120,Bombay Shaving Company Razor Kit (200 ml),Beauty & Personal Care,Grooming,Bombay Shaving Company,315.72,499.00,324,ACTIVE,2023-09-13 10:11:01,2026-10-08 01:55:03,2026-10-08 03:10:16,3
+PRD000191,IFB Front Load Washing Machine T645 (8 kg),Large Appliances,Washing Machines,IFB,43323.90,60799.00,144,ACTIVE,2026-09-10 22:59:59,2026-10-10 09:04:13,2026-10-10 10:55:04,2
+PRD000199,Durian Mattress S106 (5 L),Home & Kitchen,Furniture,Durian,2519.14,4099.00,447,ACTIVE,2026-10-16 12:47:18,2026-10-16 12:47:18,2026-10-16 14:01:52,1
+PRD000200,H&M Crew Neck T-Shirt D825 (Olive),Fashion,Men's Clothing,H&M,1656.89,2899.00,232,ACTIVE,2026-10-20 06:52:45,2026-10-20 06:52:45,2026-10-20 09:18:37,1
+PRD000195,Puma Running Shoes V255 (Navy),Fashion,Footwear,Puma,525.48,889.00,303,ACTIVE,2026-09-24 00:08:14,2026-10-21 07:35:09,2026-10-21 09:38:05,3
+PRD000164,LEGO Building Set X158 (Pack of 40),Toys & Baby,Toys,LEGO,1045.61,1499.00,618,ACTIVE,2025-10-29 11:25:00,2026-10-26 11:06:13,2026-10-26 13:42:34,2
+PRD000194,Xiaomi QLED TV P790 (Black),Electronics,Televisions,Xiaomi,109217.07,137799.00,182,ACTIVE,2026-09-15 15:23:07,2026-10-27 19:08:28,2026-10-27 20:12:54,2
+PRD000199,Durian Mattress S106 (5 L),Home & Kitchen,Furniture,Durian,2519.14,3199.00,114,ACTIVE,2026-10-16 12:47:18,2026-10-31 11:10:22,2026-10-31 12:37:48,2

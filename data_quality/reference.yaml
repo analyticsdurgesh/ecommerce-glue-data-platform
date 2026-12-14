@@ -1,0 +1,74 @@
+# City standardisation. Lookups are done on lower(trim(value)).
+# The state is always derived from the recognised city, which repairs 'ka', 'KA' and 'karnataka' alike.
+city_aliases:
+  BLR: Bengaluru
+  Banaras: Varanasi
+  Bangalore: Bengaluru
+  Baroda: Vadodara
+  Bengaluru Urban: Bengaluru
+  Bombay: Mumbai
+  Calcutta: Kolkata
+  Calicut: Kozhikode
+  Cochin: Kochi
+  Delhi: New Delhi
+  Ernakulam: Kochi
+  Gautam Buddh Nagar: Noida
+  Gurgaon: Gurugram
+  Hubli: Hubballi
+  Madras: Chennai
+  Mangalore: Mangaluru
+  Mumbai City: Mumbai
+  Mysore: Mysuru
+  N. Delhi: New Delhi
+  NewDelhi: New Delhi
+  Trivandrum: Thiruvananthapuram
+  Vizag: Visakhapatnam
+city_state:
+  Agra: Uttar Pradesh
+  Ahmedabad: Gujarat
+  Amritsar: Punjab
+  Bengaluru: Karnataka
+  Bhopal: Madhya Pradesh
+  Bhubaneswar: Odisha
+  Chandigarh: Chandigarh
+  Chennai: Tamil Nadu
+  Coimbatore: Tamil Nadu
+  Dehradun: Uttarakhand
+  Faridabad: Haryana
+  Ghaziabad: Uttar Pradesh
+  Gurugram: Haryana
+  Guwahati: Assam
+  Howrah: West Bengal
+  Hubballi: Karnataka
+  Hyderabad: Telangana
+  Indore: Madhya Pradesh
+  Jaipur: Rajasthan
+  Jodhpur: Rajasthan
+  Kanpur: Uttar Pradesh
+  Kochi: Kerala
+  Kolkata: West Bengal
+  Kozhikode: Kerala
+  Lucknow: Uttar Pradesh
+  Ludhiana: Punjab
+  Madurai: Tamil Nadu
+  Mangaluru: Karnataka
+  Mohali: Punjab
+  Mumbai: Maharashtra
+  Mysuru: Karnataka
+  Nagpur: Maharashtra
+  Nashik: Maharashtra
+  New Delhi: Delhi
+  Noida: Uttar Pradesh
+  Patna: Bihar
+  Pune: Maharashtra
+  Rajkot: Gujarat
+  Siliguri: West Bengal
+  Surat: Gujarat
+  Thane: Maharashtra
+  Thiruvananthapuram: Kerala
+  Udaipur: Rajasthan
+  Vadodara: Gujarat
+  Varanasi: Uttar Pradesh
+  Vijayawada: Andhra Pradesh
+  Visakhapatnam: Andhra Pradesh
+  Warangal: Telangana

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+dist/
+logs/*
+!logs/.gitkeep
+
+# Generated datasets stay local. Only the small sample is kept.
+data/*
+!data/sample/
+
+# Personal settings and files that contain an AWS account number
+config/local.yaml
+docs/YOUR_STEPS.md
+infrastructure/cloudshell_setup.sh

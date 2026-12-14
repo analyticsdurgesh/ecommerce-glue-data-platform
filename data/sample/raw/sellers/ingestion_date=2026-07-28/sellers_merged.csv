@@ -1,0 +1,2 @@
+seller_id,seller_name,seller_category,seller_city,seller_state,seller_rating,seller_registration_date,seller_status,created_at,updated_at,ingestion_timestamp,record_version
+SLR00099,Gupta Kirana Store,Grocery,New Delhi,Delhi,4.30,2026-07-22,ACTIVE,2026-07-22 20:35:46,2026-07-22 20:35:46,2026-07-22 21:51:15,1

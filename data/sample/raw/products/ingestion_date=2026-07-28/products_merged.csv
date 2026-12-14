@@ -1,0 +1,10 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000029,Strauss Yoga Block H326 (Full Size),Sports & Fitness,Yoga,Strauss,1539.07,1699.00,355,ACTIVE,2019-03-10 07:56:27,2026-07-01 13:46:26,2026-07-01 16:15:43,4
+PRD000006,Mi Phone Case F204 (Black),Electronics,Accessories,Mi,1499.33,1899.00,7,DISCONTINUED,2018-04-16 06:47:54,2026-07-04 10:24:53,2026-07-04 11:02:02,2
+PRD000186,Wonderchef Pressure Cooker S218 (Queen),Home & Kitchen,Cookware,Wonderchef,1622.65,2399.00,526,ACTIVE,2026-07-06 09:39:29,2026-07-06 09:39:29,2026-07-06 11:21:49,1
+PRD000129,Samsung Smartphone E947,Electronics,Smartphones,Samsung,79916.51,89399.00,417,ACTIVE,2023-12-21 16:59:44,2026-07-12 20:23:00,2026-07-12 20:51:31,4
+PRD000172,Fortune Basmati Rice (1 kg),Grocery,Staples,Fortune,53.27,89.00,393,ACTIVE,2026-03-04 13:01:18,2026-07-13 08:53:32,2026-07-13 09:14:08,2
+PRD000187,Skybags Backpack H974 (Navy),Fashion,Bags,Skybags,1230.37,1799.00,382,ACTIVE,2026-07-19 06:02:46,2026-07-19 06:02:46,2026-07-19 07:24:17,1
+PRD000028,Adidas Sneakers V344 (Navy),Fashion,Footwear,Adidas,4004.50,4399.00,224,ACTIVE,2019-01-22 15:25:35,2026-07-27 06:15:37,2026-07-27 07:37:57,3
+PRD000188,Skybags Handbag C183 (Olive),Fashion,Bags,Skybags,3992.49,5099.00,343,ACTIVE,2026-07-27 05:18:11,2026-07-27 05:18:11,2026-07-27 09:23:31,1
+PRD000189,LG Double Door Refrigerator G465 (7 kg),Large Appliances,Refrigerators,LG,53079.70,63099.00,83,ACTIVE,2026-07-28 00:08:54,2026-07-28 00:08:54,2026-07-28 01:33:14,1

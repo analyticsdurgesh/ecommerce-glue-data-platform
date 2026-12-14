@@ -1,0 +1,14 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000177,Wildcraft Handbag Z385,Fashion,Bags,Wildcraft,5639.81,8799.00,712,ACTIVE,2026-05-03 22:57:00,2026-05-03 22:57:00,2026-05-04 00:04:28,1
+PRD000071,Realme 5G Smartphone X552 (256GB),Electronics,Smartphones,Realme,84138.23,84199.00,14,ACTIVE,2021-05-23 01:18:50,2026-05-05 00:04:57,2026-05-05 01:41:45,2
+PRD000178,Strauss Yoga Block T243 (26 inch),Sports & Fitness,Yoga,Strauss,350.24,419.00,588,ACTIVE,2026-05-07 13:51:12,2026-05-07 13:51:12,2026-05-07 15:27:26,1
+PRD000014,Solimo Double Bedsheet A683 (5 L),Home & Kitchen,Bedding,Solimo,555.74,999.00,200,ACTIVE,2018-06-19 16:43:39,2026-05-08 06:44:30,2026-05-08 08:02:17,3
+PRD000029,Strauss Yoga Block H326 (Full Size),Sports & Fitness,Yoga,Strauss,1539.07,1699.00,495,ACTIVE,2019-03-10 07:56:27,2026-05-11 12:44:19,2026-05-11 13:15:55,3
+PRD000144,Funskool Die-Cast Car N183 (Pack of 40),Toys & Baby,Toys,Funskool,4998.58,5899.00,97,ACTIVE,2024-10-22 09:35:27,2026-05-15 19:24:50,2026-05-15 22:07:30,2
+PRD000107,Samsung Front Load Washing Machine P775 (Inverter),Large Appliances,Washing Machines,Samsung,19479.77,19799.00,713,ACTIVE,2022-10-31 09:48:22,2026-05-15 23:05:05,2026-05-16 02:34:41,3
+PRD000179,Wonderchef Non-Stick Kadai E924 (Queen),Home & Kitchen,Cookware,Wonderchef,248.02,419.00,439,ACTIVE,2026-05-20 00:41:49,2026-05-20 00:41:49,2026-05-20 01:00:04,1
+PRD000062,Portronics USB-C Cable F720 (Blue),Electronics,Accessories,Portronics,2697.10,3299.00,543,ACTIVE,2020-11-25 10:03:45,2026-05-20 21:33:12,2026-05-21 01:14:52,2
+PRD000180,SG Leather Ball C675 (Full Size),Sports & Fitness,Cricket,SG,2035.74,3299.00,436,ACTIVE,2026-05-24 23:32:03,2026-05-24 23:32:03,2026-05-25 00:18:17,1
+PRD000181,Samsung QLED TV T766 (Silver),Electronics,Televisions,Samsung,11751.80,13899.00,709,ACTIVE,2026-05-29 07:33:37,2026-05-29 07:33:37,2026-05-29 12:42:23,1
+PRD000028,Adidas Sneakers V344 (Navy),Fashion,Footwear,Adidas,4004.50,5499.00,655,ACTIVE,2019-01-22 15:25:35,2026-05-30 15:04:39,2026-05-30 15:42:37,2
+PRD000127,Xiaomi 5G Smartphone C711 (128GB),Electronics,Smartphones,Xiaomi,59486.58,58599.00,580,ACTIVE,2023-12-02 22:12:06,2026-05-31 06:56:46,2026-05-31 08:23:45,4

@@ -1,0 +1,10 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000107,Samsung Front Load Washing Machine P775 (Inverter),Large Appliances,Washing Machines,Samsung,19479.77,23899.00,527,ACTIVE,2022-10-31 09:48:22,2026-04-04 15:17:28,2026-04-04 16:37:13,2
+PRD000013,Mattel Die-Cast Car S255 (Medium),Toys & Baby,Toys,Mattel,208.06,199.00,550,ACTIVE,2018-06-12 16:11:31,2026-04-06 12:44:51,2026-04-06 22:13:27,3
+PRD000173,Sony Wireless Earbuds E192 (128GB),Electronics,Headphones,Sony,9683.33,11699.00,132,ACTIVE,2026-04-09 11:18:10,2026-04-09 11:18:10,2026-04-09 12:32:56,1
+PRD000117,Whirlpool Double Door Refrigerator R299 (8 kg),Large Appliances,Refrigerators,Whirlpool,45420.17,68499.00,572,ACTIVE,2023-07-09 02:54:04,2026-04-10 23:45:42,2026-04-11 04:13:02,3
+PRD000051,Bata Running Shoes H712 (Pack of 2),Fashion,Footwear,Bata,2187.75,3699.00,672,ACTIVE,2020-04-24 18:43:43,2026-04-16 10:28:37,2026-04-16 11:09:54,3
+PRD000174,LG Double Door Refrigerator P580 (5 Star),Large Appliances,Refrigerators,LG,10966.24,14099.00,73,ACTIVE,2026-04-18 17:42:11,2026-04-18 17:42:11,2026-04-18 18:02:03,1
+PRD000175,Parle Cookies (Pack of 4),Grocery,Snacks,Parle,148.20,249.00,249,ACTIVE,2026-04-18 19:37:51,2026-04-18 19:37:51,2026-04-18 20:21:45,1
+PRD000001,Havells Induction Cooktop E156 (Grey),Home & Kitchen,Small Appliances,Havells,8313.90,11799.00,67,ACTIVE,2018-01-15 00:54:17,2026-04-25 03:10:13,2026-04-25 03:40:10,3
+PRD000176,Huggies Diaper Pants C898 (Large),Toys & Baby,Baby Care,Huggies,297.46,379.00,279,ACTIVE,2026-04-27 20:44:57,2026-04-27 20:44:57,2026-04-27 21:02:06,1

@@ -1,0 +1,8 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000137,Urban Ladder Table Lamp Z398 (Queen),Home & Kitchen,Home Decor,Urban Ladder,243.26,479.00,242,ACTIVE,2024-01-21 18:40:48,2026-03-03 05:19:08,2026-03-03 06:26:11,2
+PRD000172,Fortune Basmati Rice (1 kg),Grocery,Staples,Fortune,53.27,79.00,651,ACTIVE,2026-03-04 13:01:18,2026-03-04 13:01:18,2026-03-04 15:37:28,1
+PRD000129,Samsung Smartphone E947,Electronics,Smartphones,Samsung,79916.51,78099.00,767,ACTIVE,2023-12-21 16:59:44,2026-03-08 00:26:05,2026-03-08 00:37:19,3
+PRD000008,Wild Stone Eau de Parfum (50 ml),Beauty & Personal Care,Fragrances,Wild Stone,619.23,909.00,165,ACTIVE,2018-05-05 18:38:00,2026-03-11 16:20:21,2026-03-11 16:37:33,2
+PRD000155,Puma Sneakers R383,Fashion,Footwear,Puma,403.23,469.00,678,ACTIVE,2025-05-15 22:11:57,2026-03-26 14:46:42,2026-03-26 16:42:50,2
+PRD000003,Quaker Ghee (Pack of 4),Grocery,Dairy & Breakfast,Quaker,25.14,39.00,59,ACTIVE,2018-02-01 14:25:56,2026-03-26 20:31:44,2026-03-26 22:28:08,3
+PRD000087,Anker Power Bank B477 (White),Electronics,Accessories,Anker,183.54,249.00,799,ACTIVE,2022-04-03 04:40:12,2026-03-29 18:44:15,2026-03-29 19:24:24,3

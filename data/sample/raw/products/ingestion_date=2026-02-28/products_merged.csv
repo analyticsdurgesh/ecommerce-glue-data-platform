@@ -1,0 +1,12 @@
+product_id,product_name,category,subcategory,brand,cost_price,selling_price,inventory_quantity,product_status,created_at,updated_at,ingestion_timestamp,record_version
+PRD000129,Samsung Smartphone E947,Electronics,Smartphones,Samsung,79916.51,89499.00,20,ACTIVE,2023-12-21 16:59:44,2026-02-02 17:48:00,2026-02-02 19:40:41,2
+PRD000117,Whirlpool Double Door Refrigerator R299 (8 kg),Large Appliances,Refrigerators,Whirlpool,45420.17,82499.00,117,ACTIVE,2023-07-09 02:54:04,2026-02-05 15:34:12,2026-02-05 16:23:38,2
+PRD000124,Ambrane USB-C Cable C532 (Silver),Electronics,Accessories,Ambrane,1752.19,2299.00,472,ACTIVE,2023-10-05 13:49:07,2026-02-07 00:38:24,2026-02-07 01:55:21,2
+PRD000152,Samsung Top Load Washing Machine L14 (8 kg),Large Appliances,Washing Machines,Samsung,29287.12,45199.00,353,ACTIVE,2025-01-23 10:40:41,2026-02-10 09:24:52,2026-02-10 12:25:12,2
+PRD000022,Adidas Formal Shoes L745 (Size L),Fashion,Footwear,Adidas,1202.95,1599.00,617,ACTIVE,2018-09-26 03:35:56,2026-02-11 16:48:56,2026-02-11 20:20:44,3
+PRD000024,Home Centre Table Lamp H121 (5 L),Home & Kitchen,Home Decor,Home Centre,2497.33,3399.00,20,ACTIVE,2018-10-08 03:22:47,2026-02-13 15:22:05,2026-02-13 17:47:09,2
+PRD000052,Haier Single Door Refrigerator G225,Large Appliances,Refrigerators,Haier,57826.60,81699.00,736,ACTIVE,2020-05-09 12:29:36,2026-02-20 03:03:54,2026-02-20 03:18:24,2
+PRD000150,Titan Analog Watch H850 (Maroon),Fashion,Watches,Titan,1310.77,1699.00,437,ACTIVE,2025-01-05 12:11:00,2026-02-20 16:44:46,2026-02-20 20:34:34,2
+PRD000040,Midnight Mountains (Paperback),Books,Academic,S. Chand,162.00,179.00,33,ACTIVE,2019-08-08 22:49:48,2026-02-25 06:11:43,2026-02-25 07:29:24,2
+PRD000087,Anker Power Bank B477 (White),Electronics,Accessories,Anker,183.54,229.00,146,ACTIVE,2022-04-03 04:40:12,2026-02-26 12:40:22,2026-02-26 17:23:07,2
+PRD000120,Bombay Shaving Company Razor Kit (200 ml),Beauty & Personal Care,Grooming,Bombay Shaving Company,315.72,479.00,95,ACTIVE,2023-09-13 10:11:01,2026-02-27 17:10:35,2026-02-27 19:46:12,2

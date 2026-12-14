@@ -1,0 +1,98 @@
+# Data quality rules, shipped to Glue inside etl_lib.zip.
+#
+# check    : Spark SQL that is TRUE for a GOOD row. NULL counts as a failure.
+#            It runs on standardised, typed columns, so a value that failed to cast is NULL.
+# severity : reject -> the row goes to quarantine
+#            warn   -> the row is kept and the rule name is added to dq_warnings
+#
+# foreign_keys:
+#   accept_quarantined_parent: true  -> the parent exists in the source but failed its own rules;
+#                                       keep the child so one bad product row cannot delete revenue
+#   A foreign-key failure is retryable: the row is re-evaluated on every run until its parent arrives.
+
+defaults:
+  late_arrival_hours: 48       # ingestion lag beyond this marks a row as late arriving
+  go_live: "2025-12-01"        # older events came in with the first full load: backfill, not late data
+  gate_min_rows: 1000          # the gate is ignored for batches smaller than this
+
+orders:
+  business_key: order_id
+  max_rejection_pct: 10
+  rules:
+    - {name: MALFORMED_ROW,            severity: reject, check: "_corrupt_record is null"}
+    - {name: ORDER_ID_MISSING,         severity: reject, check: "order_id is not null"}
+    - {name: RECORD_VERSION_INVALID,   severity: reject, check: "record_version >= 1"}
+    - {name: UPDATED_AT_INVALID,       severity: reject, check: "updated_at is not null"}
+    - {name: CUSTOMER_ID_MISSING,      severity: reject, check: "customer_id is not null"}
+    - {name: PRODUCT_ID_MISSING,       severity: reject, check: "product_id is not null"}
+    # Exact match only. Profiling showed misspelt labels do not match the true status
+    # (DELIVERD is as common on SHIPPED rows as CANCELED), so correcting them would invent data.
+    - {name: ORDER_STATUS_INVALID,     severity: reject, check: "order_status in ('PLACED','SHIPPED','DELIVERED','CANCELLED','RETURNED')"}
+    - {name: QUANTITY_NOT_POSITIVE,    severity: reject, check: "quantity > 0"}
+    - {name: UNIT_PRICE_NEGATIVE,      severity: reject, check: "unit_price >= 0"}
+    - {name: CHARGES_INVALID,          severity: reject, check: "discount >= 0 and tax >= 0 and shipping_cost >= 0"}
+    - {name: ORDER_DATE_UNPARSEABLE,   severity: reject, check: "order_ts is not null"}
+    - {name: ORDER_DATE_IN_FUTURE,     severity: reject, check: "order_ts is null or order_ts <= ingestion_timestamp"}
+    - {name: SELLER_ID_MISSING,        severity: warn,   check: "seller_id is not null"}
+  foreign_keys:
+    - {name: CUSTOMER_NOT_FOUND, column: customer_id, parent: customers, accept_quarantined_parent: true}
+    - {name: PRODUCT_NOT_FOUND,  column: product_id,  parent: products,  accept_quarantined_parent: true}
+    - {name: SELLER_NOT_FOUND,   column: seller_id,   parent: sellers,   accept_quarantined_parent: true}
+
+payments:
+  business_key: payment_id
+  max_rejection_pct: 10
+  rules:
+    - {name: MALFORMED_ROW,            severity: reject, check: "_corrupt_record is null"}
+    - {name: PAYMENT_ID_MISSING,       severity: reject, check: "payment_id is not null"}
+    - {name: RECORD_VERSION_INVALID,   severity: reject, check: "record_version >= 1"}
+    - {name: UPDATED_AT_INVALID,       severity: reject, check: "updated_at is not null"}
+    - {name: ORDER_ID_MISSING,         severity: reject, check: "order_id is not null"}
+    - {name: PAYMENT_STATUS_INVALID,   severity: reject, check: "payment_status in ('PENDING','SUCCESS','FAILED','CANCELLED','REFUNDED','PARTIALLY_REFUNDED')"}
+    - {name: AMOUNT_INVALID,           severity: reject, check: "transaction_amount > 0"}
+    - {name: REFUND_INVALID,           severity: reject, check: "refund_amount >= 0"}
+    - {name: TRANSACTION_TS_INVALID,   severity: reject, check: "transaction_ts is not null"}
+  foreign_keys:
+    # Strict: the amount can only be reconciled against an order that reached Silver.
+    - {name: ORDER_NOT_FOUND, column: order_id, parent: orders, accept_quarantined_parent: false}
+  # Cross-entity rules implemented in bronze_to_silver.py:
+  #   AMOUNT_ORDER_MISMATCH   transaction_amount differs from the order total by more than the tolerance
+  #   DUPLICATE_TRANSACTION   same order and transaction_reference under a higher payment_id
+  amount_tolerance: 0.02
+
+customers:
+  business_key: customer_id
+  max_rejection_pct: 5
+  rules:
+    - {name: MALFORMED_ROW,              severity: reject, check: "_corrupt_record is null"}
+    - {name: CUSTOMER_ID_MISSING,        severity: reject, check: "customer_id is not null"}
+    - {name: RECORD_VERSION_INVALID,     severity: reject, check: "record_version >= 1"}
+    - {name: UPDATED_AT_INVALID,         severity: reject, check: "updated_at is not null"}
+    - {name: CUSTOMER_STATUS_INVALID,    severity: reject, check: "customer_status in ('ACTIVE','INACTIVE','BLOCKED')"}
+    # Warn, not reject: a bad email must not remove the customer and every order they placed.
+    - {name: EMAIL_INVALID,              severity: warn,   check: "is_email_valid"}
+    - {name: REGISTRATION_DATE_INVALID,  severity: warn,   check: "registration_date is not null"}
+    - {name: CITY_UNRECOGNISED,          severity: warn,   check: "is_city_recognised"}
+
+products:
+  business_key: product_id
+  max_rejection_pct: 5
+  rules:
+    - {name: MALFORMED_ROW,            severity: reject, check: "_corrupt_record is null"}
+    - {name: PRODUCT_ID_MISSING,       severity: reject, check: "product_id is not null"}
+    - {name: RECORD_VERSION_INVALID,   severity: reject, check: "record_version >= 1"}
+    - {name: UPDATED_AT_INVALID,       severity: reject, check: "updated_at is not null"}
+    - {name: SELLING_PRICE_NEGATIVE,   severity: reject, check: "selling_price >= 0"}
+    - {name: PRODUCT_STATUS_INVALID,   severity: reject, check: "product_status in ('ACTIVE','OUT_OF_STOCK','DISCONTINUED')"}
+
+sellers:
+  business_key: seller_id
+  max_rejection_pct: 5
+  rules:
+    - {name: MALFORMED_ROW,            severity: reject, check: "_corrupt_record is null"}
+    - {name: SELLER_ID_MISSING,        severity: reject, check: "seller_id is not null"}
+    - {name: RECORD_VERSION_INVALID,   severity: reject, check: "record_version >= 1"}
+    - {name: UPDATED_AT_INVALID,       severity: reject, check: "updated_at is not null"}
+    - {name: SELLER_STATUS_INVALID,    severity: reject, check: "seller_status in ('ACTIVE','INACTIVE')"}
+    - {name: RATING_OUT_OF_RANGE,      severity: warn,   check: "seller_rating between 0 and 5"}
+    - {name: CITY_UNRECOGNISED,        severity: warn,   check: "is_city_recognised"}

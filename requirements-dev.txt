@@ -1,0 +1,7 @@
+-r requirements.txt
+# Dataset generator. Pinned because other versions may produce different data.
+numpy==2.1.3
+pandas==2.2.3
+Faker==33.1.0
+# Editor support for the Glue jobs. Same Spark version as Glue 5.0.
+pyspark==3.5.4

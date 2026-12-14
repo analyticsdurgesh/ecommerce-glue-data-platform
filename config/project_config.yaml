@@ -1,0 +1,44 @@
+# Single source of truth for AWS settings. No credentials belong here.
+# To keep personal settings out of git, put the same keys in config/local.yaml.
+project: ecommerce-etl
+aws:
+  profile: ecommerce-dev          # env: AWS_PROFILE
+  region: ap-southeast-2          # env: AWS_REGION. Change this to a region your account allows.
+
+s3:
+  bucket: ecommerce-data-platform-{account_id}   # env: ECOM_BUCKET. {account_id} is filled in automatically.
+  artifacts_prefix: artifacts              # job scripts and library zip
+  athena_results_prefix: athena-results
+  athena_results_expiry_days: 30
+
+glue:
+  database: ecommerce_db
+  role_name: AWSGlueServiceRole-EcommerceETL
+  # Pinned on purpose. Jobs created without a version now default to Glue 6.0 (Spark 4.1).
+  # 5.0 = Spark 3.5.4, Iceberg 1.7.1, Python 3.11, the runtime this code was tested on.
+  version: "5.0"
+  workflow: ecommerce-etl-workflow
+  jobs:
+    silver:
+      name: ecommerce-bronze-to-silver
+      script: bronze_to_silver.py
+      worker_type: G.1X
+      workers: 4
+      timeout_minutes: 60
+      max_retries: 1
+    gold:
+      name: ecommerce-silver-to-gold
+      script: silver_to_gold.py
+      worker_type: G.1X
+      workers: 2
+      timeout_minutes: 30
+      max_retries: 1
+
+athena:
+  workgroup: ecommerce-analytics
+  max_scan_mb_per_query: 1024      # hard cost guard: queries above this are cancelled
+
+ingestion:
+  source_dir: data/sample/raw      # 10,000-order sample included in the repository
+  threads: 16
+  max_retry_rounds: 3

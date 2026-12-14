@@ -1,0 +1,3 @@
+seller_id,seller_name,seller_category,seller_city,seller_state,seller_rating,seller_registration_date,seller_status,created_at,updated_at,ingestion_timestamp,record_version
+SLR00018,Chauhan Sports Gallery Store,Sports & Fitness,Varanasi,Uttar Pradesh,3.30,2017-04-15,INACTIVE,2017-04-15 18:13:35,2026-11-06 04:57:02,2026-11-06 05:19:28,2
+SLR00090,Kolkata Sports Gallery Enterprises,Sports & Fitness,Kolkata,West Bengal,3.50,2025-05-25,ACTIVE,2025-05-25 14:22:11,2026-11-13 19:46:39,2026-11-25 13:36:10,2
